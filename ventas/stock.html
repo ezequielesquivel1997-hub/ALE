@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="Medidas.css">
+  <title>Control de Stock</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#0f172a,#1e293b);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      color:white;
+    }
+
+    .container{
+      width:100%;
+      max-width:900px;
+
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+
+      border:1px solid rgba(255,255,255,0.2);
+
+      border-radius:20px;
+      padding:25px;
+
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .formulario{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    input{
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      background: rgba(255,255,255,0.15);
+      color:white;
+      font-size:15px;
+    }
+
+    input::placeholder{
+      color:#ddd;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .agregar{
+      background:#2563eb;
+      color:white;
+    }
+
+    .agregar:hover{
+      background:#1d4ed8;
+      transform:scale(1.03);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:15px;
+    }
+
+    th{
+      background: rgba(255,255,255,0.15);
+      padding:15px;
+    }
+
+    td{
+      text-align:center;
+      padding:15px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .eliminar{
+      background:#dc2626;
+      color:white;
+      padding:8px 12px;
+    }
+
+    .eliminar:hover{
+      background:#b91c1c;
+    }
+
+    .imagen-eliminar{
+      background:#f59e0b;
+      color:white;
+      margin-top:8px;
+      display:block;
+      width:100%;
+    }
+
+    .imagen-eliminar:hover{
+      background:#d97706;
+    }
+
+    .preview{
+      display:flex;
+      justify-content:center;
+      margin-bottom:20px;
+    }
+
+    .preview img{
+      max-width:180px;
+      max-height:180px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.2);
+      object-fit:cover;
+    }
+
+    .busqueda{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:20px;
+      justify-content:center;
+    }
+
+    .busqueda input{
+      flex:1 1 220px;
+      min-width:180px;
+    }
+
+    .busqueda button{
+      min-width:140px;
+    }
+
+    .thumb{
+      width:70px;
+      height:70px;
+      object-fit:cover;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.2);
+    }
+
+    .total{
+      margin-top:20px;
+      text-align:right;
+      font-size:20px;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>📦 Control de Stock</h1>
+
+    <div class="formulario">
+      <input type="text" id="producto" placeholder="Producto">
+      <input type="number" id="cantidad" placeholder="Cantidad">
+      <input type="number" id="precio" placeholder="Precio">
+      <input type="file" id="imagen" accept="image/*" onchange="mostrarPreviewImagen(event)">
+      <button class="agregar" onclick="agregarProducto()">
+        Agregar
+      </button>
+    </div>
+
+    <div class="preview">
+      <img id="previewImagen" src="" alt="Vista previa" hidden>
+    </div>
+
+    <div class="busqueda">
+      <input type="text" id="buscar" placeholder="Buscar producto">
+      <button class="agregar" onclick="buscarProducto()">Buscar</button>
+      <button class="eliminar" onclick="resetStock()">Limpiar lista</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio</th>
+          <th>Total</th>
+          <th>Foto</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody id="listaProductos">
+
+      </tbody>
+    </table>
+
+    <div class="total" id="totalGeneral">
+      Total Stock: $0
+    </div>
+
+  </div>
+
+  <script src="stock.js"></script>
+  <script src="configuracion.js"></script>
+
+</body>
+</html>

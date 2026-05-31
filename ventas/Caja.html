@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Medidas.css">
+    <title>caja</title>
+</head>
+<body>
+ 
+    <div class="caja">
+        <h2>Bienvenido a la Caja</h2>
+        <div class="estado" id="estadocaja">🔴 Caja cerrada</div>
+        <div class="mensaje" id="mensaje">Abre la caja para empezar</div>
+
+        <button class="abrir" onclick="abrirCaja()">Abrir caja</button>
+        <button class="cerrar" onclick="cerrarCaja()">Cerrar caja</button>
+
+        <input type="text" id="nombre" placeholder="Nombre del producto">
+        <input type="number" id="precio" placeholder="Precio">
+
+        <button class="agregar" onclick="agregarProducto()">Agregar Producto</button>
+        <button class="eliminar" onclick="eliminarUltimoProducto()">Eliminar último producto</button>
+        <button class="descuento" onclick="aplicarDescuento()">Aplicar 10% descuento</button>
+        <button class="iva" onclick="calcularIVA()">Calcular IVA</button>
+        <button class="reiniciar" onclick="resetCaja()">Resetear caja</button>
+        <button class="resumen" onclick="mostrarResumen()">Mostrar resumen</button>
+
+        <div class="lista" id="listaProductos">No hay productos aún</div>
+        <div class="total" id="total">Total: $0.00</div>
+        <div class="iva" id="iva">IVA: $0.00</div>
+    </div>
+<script src="Funciones.js"></script>    <script src="configuracion.js"></script>    
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Configuración</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080b14;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .config-panel {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      color: #d1d5db;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      outline: none;
+    }
+
+    select {
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+    }
+
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: #1d4ed8;
+    }
+
+    .link-home {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .link-home a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="config-panel">
+    <h1>Configuración de la App</h1>
+
+    <div class="control">
+      <label>
+        <span>Mostrar sidebar</span>
+        <input type="checkbox" id="sidebarToggle" onchange="guardarConfiguracionUI()" />
+      </label>
+
+      <label>
+        <span>Tema</span>
+        <select id="themeSelector" onchange="guardarConfiguracionUI()">
+          <option value="dark">Oscuro</option>
+          <option value="light">Claro</option>
+        </select>
+      </label>
+    </div>
+
+    <button onclick="resetConfiguracion()">Restablecer configuración</button>
+
+    <div class="link-home">
+      <a href="index.html">← Volver al inicio</a>
+    </div>
+  </div>
+
+  <script src="configuracion.js"></script>
+</body>
+</html>
